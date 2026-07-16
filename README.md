@@ -82,6 +82,23 @@ events = stock.events.get(from_date="2025-01-01", to_date="2025-12-31")
 news = stock.events.news(limit=20)
 ```
 
+### Price History
+
+```python
+from vnstock_db import Stock
+
+stock = Stock("FPT")
+
+# Lấy theo khoảng thời gian
+history = stock.history(start="2024-01-01", end="2025-01-01")
+
+# Lấy N phiên gần nhất
+recent = stock.history(limit=500)
+
+# Resample theo tuần
+weekly = stock.history(interval="1W")
+```
+
 ## Cấu trúc dữ liệu MongoDB
 
 ### Collections
