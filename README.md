@@ -90,13 +90,14 @@ from vnstock_db import Stock
 stock = Stock("FPT")
 
 # Lấy theo khoảng thời gian
-history = stock.history(start="2024-01-01", end="2025-01-01")
+df = stock.history(start="2024-01-01", end="2024-12-31")
 
 # Lấy N phiên gần nhất
-recent = stock.history(limit=500)
+df = stock.history(limit=200)
 
-# Resample theo tuần
-weekly = stock.history(interval="1W")
+# Resample theo khung thời gian
+# interval: "1D" (ngày), "1W" (tuần), "1M" (tháng), "1Y" (năm)
+df = stock.history(start="2024-01-01", end="2024-12-31", interval="1W")
 ```
 
 ## Cấu trúc dữ liệu MongoDB
